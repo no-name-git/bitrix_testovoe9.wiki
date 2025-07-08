@@ -35,7 +35,6 @@ services:
   pma:
     image: phpmyadmin/phpmyadmin
     restart: always
-    # Нет проброса портов в проде
     environment:
       PMA_HOST: db
       PMA_USER: root
