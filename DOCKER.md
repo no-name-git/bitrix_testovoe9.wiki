@@ -8,7 +8,6 @@ services:
     build:
       context: ./app
       dockerfile: Dockerfile
-    # Нет проброса портов в проде
     volumes:
       - ./app:/var/www/html
       - ./php/conf.d:/usr/local/etc/php/conf.d
