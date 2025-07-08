@@ -1,3 +1,50 @@
+# docker-compose-production.yml
+
+```
+version: '3.8'
+
+services:
+  php-apache:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    # Нет проброса портов в проде
+    volumes:
+      - ./app:/var/www/html
+      - ./php/conf.d:/usr/local/etc/php/conf.d
+      - ./sessions:/var/www/html/sessions
+      - ./tmp:/tmp
+    environment:
+      - TZ=Europe/Moscow
+      - PUID=1002
+      - PGID=1002
+    restart: always
+
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: bitrix
+      MYSQL_USER: bitrix
+      MYSQL_PASSWORD: bitrix
+      MYSQL_ROOT_PASSWORD: qwerty123
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+      - ./mysql/docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d
+
+  pma:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    # Нет проброса портов в проде
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: qwerty123
+      TZ: Europe/Moscow
+    depends_on:
+      - db 
+```
+
 # docker-compose.yml
 
 ```
